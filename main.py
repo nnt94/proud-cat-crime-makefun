@@ -37,7 +37,7 @@ CORAL = (228, 87, 46)
 CORAL_DARK = (196, 66, 34)
 COFFEE = (74, 36, 16)
 COFFEE_LITE = (122, 72, 38)
-STEAM = (255, 252, 244)
+STEAM = (146, 186, 176)   # deep enough to read against the cream wall
 GOLD = (240, 184, 64)
 BLUSH = (92, 66, 78)
 
@@ -175,19 +175,18 @@ def draw():
     for x, y, r in ((966, 846, 13), (922, 956, 16), (700, 954, 11),
                     (1002, 912, 9), (596, 936, 9), (852, 812, 8)):
         c.ellipse(x, y, r, r * 0.62, COFFEE)
-    # Glossy highlights on the spill.
-    c.thick_line([(690, 884), (806, 874), (904, 888)], 13, COFFEE_LITE)
-    c.thick_line([(724, 922), (830, 916)], 10, COFFEE_LITE)
+    # Glossy highlights on the spill: short curved streaks, not sticks.
+    c.bezier((700, 890), (770, 876), (846, 876), (902, 890), 12, COFFEE_LITE)
+    c.bezier((742, 924), (800, 916), (852, 918), (892, 926), 9, COFFEE_LITE)
+    c.bezier((618, 872), (652, 864), (684, 866), (706, 874), 8, COFFEE_LITE)
+    # Splash droplets still in the air beside the mug mouth.
+    for x, y, r in ((648, 792, 10), (622, 826, 8), (668, 756, 7)):
+        c.ellipse(x, y, r, r * 1.25, COFFEE)
 
     # Steam: the coffee is still hot, so this just happened --------------
-    c.bezier((770, 800), (736, 720), (806, 668), (766, 584), 17, STEAM)
-    c.bezier((866, 816), (902, 736), (832, 688), (874, 600), 15, STEAM)
-    c.bezier((700, 792), (676, 726), (726, 686), (700, 622), 12, STEAM)
-
-    # Tail, curled neatly around the front -------------------------------
-    c.bezier((566, 812), (620, 902), (420, 950), (252, 922), 56, INK)
-    c.bezier((252, 922), (196, 912), (172, 880), (186, 848), 52, INK)
-    c.ellipse(190, 850, 30, 30, WHITE)  # white tail tip
+    c.bezier((756, 796), (716, 706), (796, 650), (750, 548), 19, STEAM)
+    c.bezier((862, 812), (906, 722), (828, 668), (878, 566), 17, STEAM)
+    c.bezier((668, 780), (640, 706), (696, 660), (664, 584), 14, STEAM)
 
     # Cat body ------------------------------------------------------------
     c.ellipse(398, 788, 222, 152, INK)          # haunches
@@ -202,16 +201,27 @@ def draw():
     c.thick_line([(330, 680), (326, 856)], 64, INK)
     c.ellipse(326, 878, 52, 30, WHITE)
     for dx in (-18, 2, 22):
-        c.thick_line([(326 + dx, 862), (326 + dx, 884)], 6, INK_SOFT)
-    # Raised front leg (viewer right), paw tipped with coffee
-    c.bezier((470, 668), (528, 706), (548, 752), (540, 800), 62, INK)
-    c.rotated_ellipse(538, 818, 54, 36, 24, WHITE)
-    c.rotated_ellipse(566, 838, 34, 22, 24, COFFEE)   # coffee-dipped toes
-    for dx in (-14, 6, 26):
-        c.thick_line([(538 + dx, 796), (546 + dx, 820)], 6, INK_SOFT)
-    # A droplet falls from the raised paw.
-    c.poly([(574, 872), (590, 902), (558, 902)], COFFEE)
-    c.ellipse(574, 902, 17, 15, COFFEE)
+        c.bezier((326 + dx, 860), (324 + dx, 872), (324 + dx, 880),
+                 (326 + dx, 888), 6, INK_SOFT)
+    # Raised front leg reaching out past the body silhouette, toward the
+    # spill, so the coffee-dipped paw reads against the floor.  A pale
+    # underlay separates the dark leg from the dark haunch behind it.
+    c.bezier((468, 664), (540, 684), (582, 722), (588, 774), 76, ARCH_IN)
+    c.bezier((468, 664), (540, 684), (582, 722), (588, 774), 62, INK)
+    c.rotated_ellipse(590, 796, 56, 38, 28, WHITE)
+    # Coffee-dipped toes: a brown cap on the front edge of the paw,
+    # kept clear of the puddle so it reads as evidence on the cat.
+    c.rotated_ellipse(620, 816, 27, 18, 28, COFFEE)
+    for dx in (-16, 4, 24):
+        c.bezier((584 + dx, 772), (590 + dx, 786), (594 + dx, 796),
+                 (600 + dx, 806), 6, INK_SOFT)
+
+    # Tail swept across the front of the haunches in a lighter charcoal
+    # so it stays visible against the body, white tip tucked at the left.
+    c.bezier((548, 878), (500, 940), (330, 962), (228, 928), 62, INK)
+    c.bezier((548, 878), (500, 940), (330, 962), (228, 928), 48, INK_SOFT)
+    c.bezier((228, 928), (192, 916), (176, 892), (184, 864), 46, INK_SOFT)
+    c.rotated_ellipse(190, 872, 34, 27, -32, WHITE)
 
     # Ears ----------------------------------------------------------------
     c.poly([(238, 262), (258, 96), (372, 196)], INK)
@@ -228,8 +238,8 @@ def draw():
     # Forehead stripes
     for x in (356, 398, 440):
         c.thick_line([(x, 206), (x, 252)], 13, INK_SOFT)
-    c.ellipse(268, 446, 30, 17, BLUSH)
-    c.ellipse(528, 446, 30, 17, BLUSH)
+    c.ellipse(252, 462, 30, 17, BLUSH)
+    c.ellipse(544, 462, 30, 17, BLUSH)
 
     # Muzzle, nose and the smirk ------------------------------------------
     c.ellipse(398, 446, 112, 76, WHITE)
@@ -243,8 +253,8 @@ def draw():
     # Half-closed eyes glancing away from the mug -------------------------
     for cx in (308, 488):
         c.ellipse(cx, 338, 56, 34, EYE)
-        c.ellipse(cx - 20, 340, 13, 24, INK)       # pupil looks left, away
-        c.ellipse(cx - 25, 330, 5, 7, WHITE)
+        c.ellipse(cx - 28, 342, 13, 23, INK)       # pupil looks left, away
+        c.ellipse(cx - 33, 332, 5, 7, WHITE)
         # Heavy lid covering the top half sells the smugness.
         c.poly([(cx - 60, 338), (cx - 40, 302), (cx + 40, 302),
                 (cx + 60, 338), (cx + 30, 326), (cx - 30, 326)], INK)
@@ -260,28 +270,29 @@ def draw():
                      (sx + sign * 196, 446 + dy + lift), 7, WHITE)
 
     # Collar and bell -------------------------------------------------------
-    c.arc(398, 496, 128, 66, 18, 162, 26, CORAL)
+    c.arc(398, 492, 112, 64, 14, 166, 26, CORAL)
     c.ellipse(398, 566, 27, 27, GOLD)
     c.thick_line([(380, 578), (416, 578)], 7, CORAL_DARK)
     c.ellipse(398, 588, 6, 6, CORAL_DARK)
 
-    # Toppled mug, mouth toward the cat ------------------------------------
+    # Toppled mug, mouth toward the cat, big in the foreground and
+    # resting in its own puddle -------------------------------------------
     # Handle loop above the body.
-    c.arc(884, 700, 62, 74, -96, 128, 30, CORAL_DARK)
-    c.arc(884, 700, 62, 74, -96, 128, 18, CORAL)
+    c.arc(896, 706, 66, 80, -96, 128, 32, CORAL_DARK)
+    c.arc(896, 706, 66, 80, -96, 128, 19, CORAL)
     # Body: a tilted cylinder.
-    c.poly([(706, 700), (918, 648), (956, 806), (744, 858)], CORAL)
-    c.poly([(706, 700), (760, 688), (798, 846), (744, 858)], CORAL_DARK)
+    c.poly([(694, 706), (924, 646), (968, 822), (738, 882)], CORAL)
+    c.poly([(694, 706), (752, 692), (796, 868), (738, 882)], CORAL_DARK)
     # Cream polka dots, clipped by eye to the body.
-    for x, y in ((826, 716), (884, 700), (852, 772), (908, 758), (800, 800)):
-        c.ellipse(x, y, 17, 17, CREAM)
+    for x, y in ((832, 718), (892, 700), (860, 782), (918, 764), (806, 812)):
+        c.ellipse(x, y, 18, 18, CREAM)
     # Open mouth with coffee still inside.
-    c.rotated_ellipse(722, 780, 52, 84, 14, CREAM)
-    c.rotated_ellipse(726, 780, 38, 68, 14, COFFEE)
-    c.rotated_ellipse(716, 752, 14, 30, 14, COFFEE_LITE)
+    c.rotated_ellipse(714, 794, 56, 92, 14, CREAM)
+    c.rotated_ellipse(718, 794, 41, 75, 14, COFFEE)
+    c.rotated_ellipse(707, 762, 15, 33, 14, COFFEE_LITE)
     # Drip leaving the rim.
-    c.poly([(692, 838), (706, 866), (678, 866)], COFFEE)
-    c.ellipse(692, 866, 15, 13, COFFEE)
+    c.poly([(682, 856), (696, 884), (668, 884)], COFFEE)
+    c.ellipse(682, 884, 15, 13, COFFEE)
 
     return c
 
